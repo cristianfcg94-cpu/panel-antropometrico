@@ -2,7 +2,11 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#EAF4EE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Panel Antropométrico">
 <title>Jéssica Castro · Registro antropométrico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=Jost:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
@@ -1100,7 +1104,9 @@
     .patient-row{ padding:14px; }
     .patient-info{ min-width:0; flex-basis:calc(100% - 70px); }
     .patient-meta{ align-items:flex-start; text-align:left; }
-    .detail-actions .btn{ flex:1 1 100%; }
+    .detail-actions{ flex-wrap:nowrap; width:100%; }
+    .detail-actions .btn{ flex:0 0 auto; width:100%; }
+    #hist-detail .report-doc-foot{ width:100%; }
     .detail-grid.dg-full{ grid-template-columns:repeat(2,minmax(0,1fr)); }
     .login-card{ padding:26px 20px; }
     table.eval-sum th:nth-child(5), table.eval-sum td:nth-child(5){ display:none; }
@@ -1109,6 +1115,96 @@
   @media (min-width:1001px) and (max-width:1180px){
     .app{ grid-template-columns:180px minmax(0,1fr) 230px; }
     main{ padding:24px 22px 64px; }
+  }
+
+
+  /* ================= v3: NAVEGACIÓN Y LECTURA EN TODOS LOS DISPOSITIVOS ================= */
+  :root{ --nav-h:64px; }
+  .topbar{ padding-top:calc(14px + env(safe-area-inset-top,0px)); padding-left:max(28px, env(safe-area-inset-left,0px)); padding-right:max(28px, env(safe-area-inset-right,0px)); }
+  button, .btn, .tab-btn, .rail-btn, .row-action{ -webkit-tap-highlight-color:transparent; touch-action:manipulation; }
+  .btn:focus-visible, .tab-btn:focus-visible, .rail-btn:focus-visible, .row-action:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{ outline:3px solid var(--blue); outline-offset:2px; }
+
+  /* Pantallas táctiles: objetivos de toque cómodos */
+  @media (pointer:coarse){
+    .btn{ min-height:44px; }
+    .row-action{ min-height:40px; display:inline-flex; align-items:center; padding:0 12px; }
+    .rail-btn{ min-height:44px; }
+    input, select, textarea{ min-height:44px; }
+    table.meas-table input.mt-serie{ min-height:44px; }
+  }
+  /* Pantallas muy grandes: un poco más de aire */
+  @media (min-width:1600px){
+    .app{ max-width:1560px; }
+    main{ padding:32px 44px 80px; }
+  }
+
+  /* ---- Celular y tablet vertical ---- */
+  @media (max-width:1000px){
+    .app{ padding-left:env(safe-area-inset-left,0px); padding-right:env(safe-area-inset-right,0px); }
+    .topbar{ padding-left:max(16px, env(safe-area-inset-left,0px)); padding-right:max(16px, env(safe-area-inset-right,0px)); padding-top:calc(10px + env(safe-area-inset-top,0px)); }
+    .rightnav{ padding-left:max(6px, env(safe-area-inset-left,0px)); padding-right:max(6px, env(safe-area-inset-right,0px)); }
+    .tab-btn{ min-height:var(--nav-h); }
+    .tab-btn.active::after{ content:""; position:absolute; }
+    .actions{ bottom:calc(var(--nav-h) + env(safe-area-inset-bottom,0px) + 4px); z-index:40; padding:14px 0 10px; }
+  }
+
+  @media (max-width:720px){
+    input, select, textarea{ font-size:16px !important; }
+    .card-head{ flex-direction:column; align-items:flex-start; gap:6px; }
+    .card-head .hint{ max-width:none; text-align:left; }
+    .list-actions{ margin-left:0 !important; width:100%; flex-direction:column; }
+    .list-actions .btn{ width:100%; justify-content:center; }
+    .actions{ gap:10px; }
+    .actions .btn{ flex:1 1 0; }
+    .actions .save-msg{ flex-basis:100%; text-align:center; }
+
+    /* Tablas de medición → una tarjeta por medida */
+    .meas-table-wrap{ border:none; overflow:visible; border-radius:0; }
+    table.meas-table, table.meas-table tbody{ display:block; width:100%; }
+    table.meas-table thead{ display:none; }
+    table.meas-table tr{
+      display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px 8px;
+      padding:12px 12px 10px; margin-bottom:10px;
+      background:var(--surface); border:1px solid var(--line); border-radius:14px;
+    }
+    table.meas-table td{ display:block; border:none; padding:0; min-width:0; }
+    table.meas-table td.mt-label{ grid-column:1 / 3; align-self:center; white-space:normal; font-size:0.92rem; }
+    table.meas-table td:nth-child(8){ grid-column:3; justify-self:end; align-self:center; }
+    table.meas-table td:nth-child(n+5):nth-child(-n+7){ border-top:1px dashed var(--line); padding-top:8px; }
+    table.meas-table td:nth-child(n+5):nth-child(-n+7)::before{
+      content:attr(data-l); display:block; font-family:'IBM Plex Mono', monospace;
+      font-size:0.6rem; letter-spacing:0.04em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:2px; font-weight:400;
+    }
+    table.meas-table td.mt-med{ font-size:1rem; }
+    table.meas-table td.mt-z, table.meas-table td.mt-perc{ font-size:0.9rem; }
+    table.meas-table input.mt-serie{ width:100%; height:46px; padding:6px 4px; font-size:16px !important; border-radius:10px; }
+
+    /* Lista de pacientes */
+    .patient-row{ display:grid; grid-template-columns:48px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr); gap:10px 10px; align-items:center; }
+    .patient-row .patient-avatar{ grid-column:1; }
+    .patient-row .patient-info{ grid-column:2 / 4; flex-basis:auto; }
+    .patient-row .status-pill{ grid-column:4; justify-self:end; font-size:0.66rem; text-align:center; }
+    .patient-row .patient-meta{ grid-column:1 / -1; flex-direction:row; flex-wrap:wrap; gap:4px 14px; }
+    .patient-row .row-action{ border:1px solid var(--line); border-radius:10px; justify-content:center; min-height:42px; background:var(--surface); }
+    .patient-row .row-action[data-open]{ grid-column:1 / 3; border-color:var(--blue); color:var(--blue-deep); font-weight:600; }
+    .patient-row .row-action[data-edit]{ grid-column:3; }
+    .patient-row .row-action[data-del]{ grid-column:4; }
+    .history-actions, .detail-actions{ flex-direction:column; }
+
+    /* Reporte */
+    .eval-pac{ flex-direction:column; gap:4px; }
+    .eval-conclusion{ font-size:0.88rem; }
+  }
+  @media (max-width:380px){
+    main{ padding-left:12px; padding-right:12px; }
+    .tab-btn{ font-size:0.62rem; }
+    .stat-card .s-value{ font-size:1.1rem; }
+  }
+  @media (orientation:landscape) and (max-height:520px) and (max-width:1000px){
+    :root{ --nav-h:52px; }
+    .tab-btn{ flex-direction:row; gap:6px; font-size:0.72rem; }
+    .tab-btn svg{ width:18px; height:18px; }
+    main{ padding-bottom:calc(76px + env(safe-area-inset-bottom,0px)); }
   }
 
   @media (prefers-reduced-motion: reduce){
@@ -1297,7 +1393,7 @@
           <label for="pacientes-search">Buscar paciente</label>
           <input type="text" id="pacientes-search" placeholder="Nombre del paciente…">
         </div>
-        <div style="display:flex; gap:10px; margin-left:auto;">
+        <div class="list-actions" style="display:flex; gap:10px; margin-left:auto;">
           <button class="btn btn-ghost" id="btn-exportar-respaldo" type="button">⬇ Exportar respaldo</button>
           <button class="btn btn-primary" id="btn-nuevo-paciente" type="button">+ Agregar nueva ficha de paciente</button>
         </div>
@@ -2165,12 +2261,12 @@
     tbody.innerHTML = campos.map(c => `
       <tr>
         <td class="mt-label">${c.label}</td>
-        <td><input type="number" class="mt-serie" id="${c.id}-s1" step="0.1" inputmode="decimal" ${c.punto ? `data-point="${c.punto}"` : ''}></td>
-        <td><input type="number" class="mt-serie" id="${c.id}-s2" step="0.1" inputmode="decimal" ${c.punto ? `data-point="${c.punto}"` : ''}></td>
-        <td><input type="number" class="mt-serie" id="${c.id}-s3" step="0.1" inputmode="decimal" ${c.punto ? `data-point="${c.punto}"` : ''}></td>
-        <td class="mt-med" id="${c.id}-med">—</td>
-        <td class="mt-z" id="${c.id}-z">—</td>
-        <td class="mt-perc" id="${c.id}-perc">—</td>
+        <td><input type="number" class="mt-serie" id="${c.id}-s1" placeholder="S1" aria-label="${c.label}, serie 1" step="0.1" inputmode="decimal" ${c.punto ? `data-point="${c.punto}"` : ''}></td>
+        <td><input type="number" class="mt-serie" id="${c.id}-s2" placeholder="S2" aria-label="${c.label}, serie 2" step="0.1" inputmode="decimal" ${c.punto ? `data-point="${c.punto}"` : ''}></td>
+        <td><input type="number" class="mt-serie" id="${c.id}-s3" placeholder="S3" aria-label="${c.label}, serie 3" step="0.1" inputmode="decimal" ${c.punto ? `data-point="${c.punto}"` : ''}></td>
+        <td class="mt-med" data-l="Mediana" id="${c.id}-med">—</td>
+        <td class="mt-z" data-l="Punt. Z" id="${c.id}-z">—</td>
+        <td class="mt-perc" data-l="Percentil" id="${c.id}-perc">—</td>
         <td><span class="mt-verbal v-na" id="${c.id}-verbal">—</span></td>
       </tr>
     `).join('');
